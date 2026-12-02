@@ -1,707 +1,96 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-default-lang="en">
 
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Pan-zhong Lu's Homepage</title>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Lu, Panzhong is pursuing his dream">
-    <meta name="keywords"
-        content="Panzhong Lu, 卢攀忠, lupanzhong, Panzhong, Lu, Deep Learning, Machine Learning, ZJU, Westlake, TJU, HZAU, Multimodal, Agent, Visual Language Model and Human-Computer Interaction">
-    <meta name="author" content="Panzhong Lu" />
-    <!-- Icon -->
-    <link href="images/pi.png" rel="shortcut icon" type="image/x-icon">
-    <!-- StyleSheets -->
-    <link rel="stylesheet" href="assets/css/google-fonts.min.css">
-    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="assets/css/boxicons.min.css">
-    <link rel="stylesheet" href="assets/css/style.css%3Fver=20240601.css">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <!-- Local overrides: language toggle + responsive project cards -->
-    <style>
-        /* Language toggle pinned in top-right */
-        .lang-switch {
-            display: inline-block;
-            margin-left: 12px;
-            padding: 6px 14px;
-            border: 1px solid #c4c7cb;
-            border-radius: 999px;
-            color: #535b61;
-            font-size: 14px;
-            line-height: 1.2;
-            text-decoration: none;
-            transition: all .2s ease;
-            vertical-align: middle;
-        }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panzhong Lu's Homepage</title>
+  <meta name="description"
+    content="Panzhong Lu is a Ph.D. student in the joint program of Zhejiang University and Westlake University, advised by Prof. Yue Zhang. Research interests: Multimodal Learning and LLM-based Agents." />
+  <meta name="keywords"
+    content="Panzhong Lu, 卢攀忠, lupanzhong, WestlakeNLP, Zhejiang University, Westlake University, Multimodal Learning, LLM Agents, AI for Science, Airalogy, AiraXiv, AutoFigure, FastDetectGPT" />
+  <meta name="author" content="Panzhong Lu" />
 
-        .lang-switch:hover {
-            background-color: #dc143c;
-            border-color: #dc143c;
-            color: #fff;
-            text-decoration: none;
-        }
+  <!-- Canonical & Language Alternates -->
+  <link rel="canonical" href="https://nlpz.cn/" />
+  <link rel="alternate" hreflang="en" href="https://nlpz.cn/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://nlpz.cn/zh.html" />
+  <link rel="alternate" hreflang="x-default" href="https://nlpz.cn/" />
 
-        div#navigation .nav-row {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            flex-wrap: wrap;
-        }
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nlpz.cn/" />
+  <meta property="og:title" content="Panzhong Lu (卢攀忠) — Multimodal AI Researcher & Builder" />
+  <meta property="og:description"
+    content="Ph.D. student at Zhejiang University & Westlake University (Prof. Yue Zhang). Researching Multimodal Learning & LLM Agents, and building production AI systems (Airalogy, AiraXiv, FastDetectGPT)." />
+  <meta property="og:image" content="https://nlpz.cn/images/profile.jpg" />
 
-        div#navigation .nav-row ul.list-inline {
-            margin-bottom: 0;
-        }
+  <!-- Favicon -->
+  <link rel="icon" href="images/pi.png" type="image/png" />
 
-        /* Project cards: 2-up on md+, 1-up on mobile */
-        .project-grid {
-            --bs-gutter-x: 1.5rem;
-            --bs-gutter-y: 1.5rem;
-        }
+  <!-- Fonts (gracefully falls back to crisp system fonts offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap"
+    rel="stylesheet" />
 
-        .project-card {
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-            background: #fafbfd;
-            border: 1px solid #e5e7eb;
-            border-radius: 10px;
-            overflow: hidden;
-            transition: transform .2s ease, box-shadow .2s ease;
-        }
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/css/main.css" />
 
-        .project-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
-        }
+  <!-- Restore user's explicit dark mode preference (light by default) -->
+  <script>
+    (function () {
+      if (localStorage.getItem("nlpz-theme") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
 
-        .project-card .project-thumb {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            object-fit: contain;
-            background: #fff;
-            padding: 10px;
-            display: block;
-            border-bottom: 1px solid #eef1f5;
-        }
-
-        .project-card .project-body {
-            padding: 16px 18px 18px;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-        }
-
-        .project-card h6 {
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
-
-        .project-card p {
-            font-size: 14.5px;
-            color: #444;
-            margin-bottom: 12px;
-            flex: 1;
-        }
-
-        .project-card .project-links a {
-            color: #447ec9;
-            font-size: 14px;
-            margin-right: 10px;
-            text-decoration: none;
-        }
-
-        .project-card .project-links a:hover {
-            text-decoration: underline;
-        }
-
-        /* Profile photo sizing */
-        #head .col-md-5 img {
-            width: 100%;
-            max-width: 260px;
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
-            border-radius: 8px;
-        }
-
-        @media (max-width: 767px) {
-            .lang-switch {
-                position: absolute;
-                top: 14px;
-                right: 56px;
-                margin-left: 0;
-                padding: 4px 10px;
-                font-size: 13px;
-                z-index: 5;
-            }
-
-            #head .col-md-5 img {
-                max-width: 200px;
-                margin-top: 6px;
-            }
-        }
-    </style>
-
-    <!-- JavaScript -->
-    <script type="text/javascript" src="assets/js/jquery-3.3.1.min.js"></script>
-    <script type="text/javascript" src="assets/js/bootstrap.min.js"></script>
+  <!-- Structured Data (SEO) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Panzhong Lu",
+      "alternateName": "卢攀忠",
+      "url": "https://nlpz.cn/",
+      "image": "https://nlpz.cn/images/profile.jpg",
+      "email": "mailto:panzhong171@gmail.com",
+      "jobTitle": "Ph.D. Student",
+      "affiliation": [
+        { "@type": "Organization", "name": "Zhejiang University" },
+        { "@type": "Organization", "name": "Westlake University" }
+      ],
+      "sameAs": [
+        "https://github.com/Blubo127",
+        "https://scholar.google.com/citations?user=5u4mhmoAAAAJ&hl=en",
+        "https://twitter.com/nlpz_127"
+      ]
+    }
+  </script>
 </head>
 
 <body>
-    <div id="header">
-        <div class="container">
-            <div class="row">
-                <div id="logo" class="col-md-4 col-lg-4">
-                    <a href="index.html"><img src="images/pi.png" alt="Logo"></a>
-                    <h5>Panzhong Lu</h5>
-                </div> <!-- #logo -->
-                <div id="navigation" class="col-md-8 col-lg-8">
-                    <div class="nav-row">
-                        <ul class="list-inline">
-                            <li class="list-inline-item">
-                                <a href="index.html#biography">About</a>
-                            </li>
-                            <li class="list-inline-item">
-                                <a href="index.html#news">News</a>
-                            </li>
-                            <li class="list-inline-item">
-                                <a href="index.html#publications">Publications</a>
-                            </li>
-                            <li class="list-inline-item">
-                                <a href="index.html#projects">Projects</a>
-                            </li>
-                            <li class="list-inline-item">
-                                <a href="index.html#patents">Patents</a>
-                            </li>
-                            <li class="list-inline-item">
-                                <a href="index.html#awards">Awards</a>
-                            </li>
-                            <li class="list-inline-item">
-                                <a href="index.html#service">Service</a>
-                            </li>
-                        </ul>
-                        <a href="zh.html" class="lang-switch" title="切换到中文">中文</a>
-                    </div>
-                    <a href="javascript:void(0)" class="icon-link" data-bs-toggle="offcanvas" data-bs-target="#sidenav"
-                        aria-controls="sidenav">
-                        <img src="assets/img/list.svg">
-                    </a>
-                </div> <!-- #navigation -->
-                <div class="offcanvas offcanvas-end" tabindex="-1" id="sidenav" aria-labelledby="sidenav-label">
-                    <div class="offcanvas-header">
-                        <h5 id="sidenav-label">Menu</h5>
-                        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
-                            aria-label="Close"></button>
-                    </div> <!-- .offcanvas-header -->
-                    <div class="offcanvas-body">
-                        <ul>
-                            <li><a href="index.html#biography">About</a></li>
-                            <li><a href="index.html#news">News</a></li>
-                            <li><a href="index.html#publications">Publications</a></li>
-                            <li><a href="index.html#projects">Projects</a></li>
-                            <li><a href="index.html#patents">Patents</a></li>
-                            <li><a href="index.html#awards">Awards</a></li>
-                            <li><a href="index.html#service">Service</a></li>
-                            <li><a href="zh.html">中文</a></li>
-                        </ul>
-                    </div> <!-- .offcanvas-body -->
-                </div> <!-- .offcanvas -->
-            </div> <!-- .row -->
-        </div> <!-- .container -->
-    </div> <!-- #header -->
-    <div id="content">
-        <div class="container">
-            <div id="head" class="row">
-                <div class="col-md-7">
-                    <div class="name-zh">
-                        <h2>
-                            <span>Panzhong Lu</span>
-                            <small style="font-size: 0.6em; color: #666;">&nbsp;(卢攀忠)</small>
-                        </h2>
-                    </div>
-                    <p class="title-position">
-                        PhD Student (since 2025)
-                    </p>
-                    <p>
-                        Zhejiang University &amp; Westlake University (Joint Program) <br>
-                        Advisor: Prof. <a href="https://frcchang.github.io/" target="_blank">Yue Zhang</a>
-                    </p>
-                    <p class="email">
-                        Email: <a href="mailto:panzhong171@gmail.com">panzhong171[at]gmail.com</a></p>
-                    <ul class="list-inline">
-                        <li class="list-inline-item">
-                            <a href="https://github.com/Blubo127" class="btn btn-icon btn-outline-secondary btn-sm"
-                                target="_blank">
-                                <i class="bx bxl-github"></i>
-                            </a>
-                        </li>
-                        <li class="list-inline-item">
-                            <a href="https://scholar.google.com/citations?user=5u4mhmoAAAAJ&hl=en"
-                                class="btn btn-icon btn-outline-secondary btn-sm" target="_blank">
-                                <i class="bx bxl-google"></i>
-                            </a>
-                        </li>
-                        <li class="list-inline-item">
-                            <a href="https://twitter.com/nlpz_127" class="btn btn-icon btn-outline-secondary btn-sm"
-                                target="_blank">
-                                <i class="bx bxl-twitter"></i>
-                            </a>
-                        </li>
-                        <li class="list-inline-item">
-                            <a href="meta/CV_260523.pdf" class="btn btn-icon btn-outline-secondary btn-sm"
-                                target="_blank">
-                                <i class="bx bxs-file-pdf"></i>
-                            </a>
-                        </li>
-                        <li class="list-inline-item">
-                            <a href="mailto:panzhong171@gmail.com" class="btn btn-icon btn-outline-secondary btn-sm"
-                                target="_blank">
-                                <i class="bx bx-envelope"></i>
-                            </a>
-                        </li>
-                    </ul>
-                </div> <!-- .col-md-7 -->
-                <div class="col-md-5">
-                    <img src="images/profile.jpg" alt="Photo">
-                </div> <!-- .col-md-5 -->
-            </div> <!-- .row -->
-            <div id="biography" class="section">
-                <h4>Biography</h4>
-                <hr>
-                <p>I am a second-year PhD student in the joint program between <a href="https://www.zju.edu.cn/english/"
-                        target="_blank">Zhejiang University</a> and <a href="https://en.westlake.edu.cn/"
-                        target="_blank">Westlake University</a> (2025&mdash;), advised by Prof. <a
-                        href="https://frcchang.github.io/" target="_blank">Yue Zhang</a>.
-                    My current <b>research interests</b> focus on <b>Multimodal Learning</b> and <b>LLM-based
-                        Agents</b>. Alongside my research, I am actively working on several <b>innovation and
-                        entrepreneurship</b> projects.
-                    For a complete list of my publications, please visit my <a
-                        href="https://scholar.google.com/citations?user=5u4mhmoAAAAJ&hl=en" target="_blank">Google
-                        Scholar profile</a>.</p>
-                <p>Before starting my PhD, I worked as a research assistant at Westlake University (2023&mdash;2025). I
-                    received my M.Eng. from <a href="http://www.tju.edu.cn/english/index.htm" target="_blank">Tianjin
-                        University</a> (2020&mdash;2023), advised by Asst. Prof. <a
-                        href="https://scholar.google.com/citations?user=k-chMpIAAAAJ&hl=en" target="_blank">Meishan
-                        Zhang</a>, and my B.Sc. from <a href="http://www.hzau.edu.cn/en/HOME.htm"
-                        target="_blank">Huazhong Agricultural University</a> (2016&mdash;2020).</p>
-            </div> <!-- .section -->
-            <div id="news" class="section">
-                <h4>News</h4>
-                <hr>
-                <div class="row">
-                    <div class="col-md-12">
-                        <p><span class="date">&#10148; [08/2026]</span>: One paper (<em>From AI Reviewers to Evidence
-                            Assistants</em>) was accepted by <a href="https://2026.emnlp.org/" target="_blank">EMNLP
-                                2026</a> (Main Track).
-                        </p>
-                        <p><span class="date">&#10148; [04/2026]</span>: Two papers (<em>AutoFigure-Edit</em> and
-                            <em>AiraXiv</em>) were accepted by <a href="https://2026.aclweb.org/" target="_blank">ACL
-                                2026</a> (Demo Track).
-                        </p>
-                        <p><span class="date">&#10148; [04/2026]</span>: One paper (<em>AutoFigure</em>) was accepted by
-                            <a href="https://iclr.cc/Conferences/2026" target="_blank">ICLR 2026</a> (Main Track).
-                        </p>
-                        <p><span class="date">&#10148; [09/2025]</span>: I started my PhD in the joint program of <a
-                                href="https://www.zju.edu.cn/english/" target="_blank">Zhejiang University</a> &amp; <a
-                                href="https://en.westlake.edu.cn/" target="_blank">Westlake University</a>, advised by
-                            Prof. <a href="https://frcchang.github.io/" target="_blank">Yue Zhang</a>.</p>
-                        <p><span class="date">&#10148; [07/2024]</span>: One paper was accepted by <a
-                                href="https://eccv.ecva.net/" target="_blank">ECCV 2024</a>.</p>
-                        <p><span class="date">&#10148; [04/2023]</span>: I joined <a href="https://westlakenlp.com/"
-                                target="_blank">Yue Zhang's lab</a> as a
-                            research assistant at <a href="https://en.westlake.edu.cn/" target="_blank">Westlake
-                                University</a>.</p>
-                        <p><span class="date">&#10148; [01/2023]</span>: I graduated from <a
-                                href="http://www.tju.edu.cn/english/index.htm" target="_blank">Tianjin University</a>.
-                        </p>
-                        <p><span class="date">&#10148; [10/2022]</span>: One paper was accepted by <a
-                                href="https://2022.emnlp.org/" target="_blank">EMNLP 2022</a>.</p>
-                    </div> <!-- .col-md-12 -->
-                </div> <!-- .row -->
-            </div> <!-- .section -->
-            <div id="publications" class="section">
-                <h4>Selected Publications</h4>
-                <hr>
-                <p style="margin-bottom: 14px;">
-                    For the full and most up-to-date list, please visit my
-                    <a href="https://scholar.google.com/citations?user=5u4mhmoAAAAJ&hl=en" target="_blank">
-                        <i class="bx bxl-google"></i> Google Scholar
-                    </a> page. (<sup>*</sup> Equal contribution)
-                </p>
-                <p id="scholar-stats" style="font-size: 13.5px; color: #666; margin-bottom: 14px; display: none;"></p>
-                <script type="text/javascript">
-                    (function () {
-                        fetch('meta/scholar.json?_=' + Date.now(), { cache: 'no-cache' })
-                            .then(function (r) { return r.ok ? r.json() : null; })
-                            .then(function (d) {
-                                if (!d || (!d.citations && !d.h_index && !d.i10_index)) return;
-                                var el = document.getElementById('scholar-stats');
-                                if (!el) return;
-                                el.innerHTML =
-                                    '<i class="bx bxs-quote-alt-left"></i> ' +
-                                    'Total citations: <strong>' + d.citations + '</strong>' +
-                                    ' &nbsp;·&nbsp; h-index: <strong>' + d.h_index + '</strong>' +
-                                    ' &nbsp;·&nbsp; i10-index: <strong>' + d.i10_index + '</strong>' +
-                                    (d.updated && d.updated !== 'pending'
-                                        ? ' <span style="opacity:0.6">(updated ' + d.updated + ')</span>'
-                                        : '');
-                                el.style.display = 'block';
-                            })
-                            .catch(function () { });
-                    })();
-                </script>
-                <h6>Conference Papers</h6>
-                <ol class="pub-list-ol">
-                    <li>
-                        <p>
-                            <a style="color: #447ec9" href="https://aclanthology.org/2026.emnlp-main.1296/"
-                                target="_blank">
-                                <em>From AI Reviewers to Evidence Assistants: Quantifying the Human-AI Responsibility
-                                    Boundary in Peer Review.</em>
-                            </a>
-                            <br>
-                            Zhouyang Wang, Qiujie Xie, Minjun Zhu, Shichen Li, Shulin Huang, Han Cui, Yiran Ding,
-                            <strong>Panzhong Lu</strong>, Zhenhao Liu, Fuchen Shen, Junshu Pan, Dalv Yin, Ke Sun,
-                            Zhiyuan Ning, Yixuan Weng, Peifeng Li, Yue Zhang. <b><em>EMNLP</em></b> 2026 (Main)
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            <a style="color: #447ec9" href="https://arxiv.org/abs/2603.06674" target="_blank">
-                                <em>AutoFigure-Edit: Generating Editable Scientific Illustrations via Reference-Guided
-                                    Styling.</em>
-                            </a>
-                            <br>
-                            Zhen Lin, Qiujie Xie, Minjun Zhu, Shichen Li, QiYao Sun, Enhao Gu, Yiran Ding, Ke Sun, Fang
-                            Guo, <strong>Panzhong Lu</strong>, Zhiyuan Ning, Yixuan Weng, Yue Zhang. <b><em>ACL</em></b>
-                            2026 (Demo)
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            <em>AiraXiv: An AI-Driven Open-Access Platform for Human and AI Scientists.</em>
-                            <br>
-                            Junshu Pan<sup>*</sup>, <strong>Panzhong Lu<sup>*</sup></strong>, Yixuan Weng<sup>*</sup>,
-                            QiYao Sun<sup>*</sup>,
-                            Fang Guo, Zijie Yang, Qiji
-                            Zhou, Yue Zhang. <b><em>ACL</em></b> 2026 (Demo) <span
-                                style="color:#888; font-size: 13px;"></span>
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            <a style="color: #447ec9" href="https://arxiv.org/abs/2602.03828" target="_blank">
-                                <em>AutoFigure: Generating and Refining Publication-Ready Scientific Illustrations.</em>
-                            </a>
-                            <br>
-                            Minjun Zhu, Zhen Lin, Yixuan Weng, <strong>Panzhong Lu</strong>, Qiujie Xie, Yifan Wei,
-                            Sifan Liu, Qiyao Sun, Yue Zhang. <b><em>ICLR</em></b> 2026 (Main)
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            <a style="color: #447ec9" href="https://arxiv.org/abs/2407.05382" target="_blank">
-                                <em>Rethinking Unsupervised Outlier Detection via Multiple Thresholding.</em>
-                            </a>
-                            <br>
-                            Zhonghang Liu, <strong>Panzhong Lu</strong>, Guoyang Xie, Zhichao Lu, Wen-Yan Lin.
-                            <b><em>ECCV</em></b> 2024 (Main)
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            <a style="color: #447ec9" href="https://aclanthology.org/2022.emnlp-main.518"
-                                target="_blank">
-                                <em>Extending Phrase Grounding with Pronouns in Visual Dialogues.</em>
-                            </a>
-                            <br>
-                            <strong>Panzhong Lu</strong>, Xin Zhang, Meishan Zhang, Min Zhang. <b><em>EMNLP</em></b>
-                            2022 (Main)
-                        </p>
-                    </li>
-                </ol>
-                <h6 style="margin-top: 24px;">Preprints</h6>
-                <ol class="pub-list-ol">
-                    <li>
-                        <p>
-                            <a style="color: #447ec9" href="https://arxiv.org/abs/2506.18586" target="_blank">
-                                <em>Airalogy: AI-empowered universal data digitization for research automation.</em>
-                            </a>
-                            <br>
-                            Zijie Yang, Qiji Zhou, Fang Guo, Sijie Zhang, Yexun Xi, Jinglei Nie, Yudian Zhu, Liping
-                            Huang, Chou Wu, Yonghe Xia, Xiaoyu Ma, Yingming Pu, <strong>Panzhong Lu</strong>, Junshu
-                            Pan, Mingtao Chen, Tiannan Guo, Yanmei Dou, Hongyu Chen, Anping Zeng, Jiaxing Huang, Tian
-                            Xu, Yue Zhang. <b><em>arXiv preprint</em></b> 2025
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            <a style="color: #447ec9" href="https://arxiv.org/abs/2405.13872" target="_blank">
-                                <em>Image-of-Thought Prompting for Visual Reasoning Refinement in Multimodal Large
-                                    Language Models.</em>
-                            </a>
-                            <br>
-                            Qiji Zhou, Ruochen Zhou, Zike Hu, <strong>Panzhong Lu</strong>, Siyang Gao, Yue Zhang.
-                            <b><em>arXiv preprint</em></b> 2024
-                        </p>
-                    </li>
-                </ol>
-            </div> <!-- .section -->
-            <div id="projects" class="section">
-                <h4>Projects</h4>
-                <hr>
-                <div class="row project-grid">
-                    <div class="col-md-6 col-12">
-                        <div class="project-card">
-                            <img src="images/airalogy.png" alt="Airalogy" class="project-thumb">
-                            <div class="project-body">
-                                <h6>Airalogy, 2025</h6>
-                                <p>The world's first universally cross-disciplinary platform for digitizing, automating,
-                                    and accelerating scientific research. Now live in production. I co-lead the back-end
-                                    AI API system.</p>
-                                <div class="project-links">
-                                    <a href="https://airalogy.com/" target="_blank">[Link]</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-12">
-                        <div class="project-card">
-                            <img src="images/fastdetectgpt.png" alt="FastDetectGPT" class="project-thumb">
-                            <div class="project-body">
-                                <h6>FastDetectGPT, 2025</h6>
-                                <p>One of our commercialized products currently in operation. Independently built the
-                                    full-stack user account system (front-end &amp; back-end), the back-end payment
-                                    pipeline, and the token-billing &amp; metering system.</p>
-                                <div class="project-links">
-                                    <a href="https://fastdetect.net/" target="_blank">[Link]</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-12">
-                        <div class="project-card">
-                            <img src="images/lesson.png" alt="Online Quiz System" class="project-thumb">
-                            <div class="project-body">
-                                <h6>Students Online Quiz System, 2024</h6>
-                                <p>Independently designed and implemented an Online Quiz System using Django, which has
-                                    been deployed on a cloud server for teachers to conduct classes and students to take
-                                    tests.</p>
-                                <div class="project-links">
-                                    <a href="https://www.westlakenlp.cn" target="_blank">[Link]</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-12">
-                        <div class="project-card">
-                            <img src="images/VDM-crop-1.png" alt="VDM" class="project-thumb">
-                            <div class="project-body">
-                                <h6>Customized Virtual Digital Human, 2023</h6>
-                                <p>Employed innovative Large Language Model, Automatic Speech Recognition,
-                                    Text-to-Speech, and Talking Head Generation technologies to develop interactive,
-                                    tailor-made virtual digital personas.</p>
-                                <div class="project-links">
-                                    <a href="meta/vdm.mp4" target="_blank">[Demo]</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-12">
-                        <div class="project-card">
-                            <img src="images/drone.png" alt="Drone" class="project-thumb">
-                            <div class="project-body">
-                                <h6>Human-Computer Interaction in Simulation Environment, 2022</h6>
-                                <p>Utilized UAV to capture images of a simulation environment, then used image
-                                    descriptions to direct the UAV's flight to a specific position. Implemented a
-                                    pixel-based technique to determine distance by tracking image pixel changes.</p>
-                                <div class="project-links">
-                                    <a href="meta/drone.mp4" target="_blank">[Demo]</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-12">
-                        <div class="project-card">
-                            <img src="images/VLN-crop-1.png" alt="VLN" class="project-thumb">
-                            <div class="project-body">
-                                <h6>Visual Language Navigation in Real Environment, 2021</h6>
-                                <p>Explored visual language navigation for UAV in real environment using the VLNCE
-                                    model. Predicted user instructions and RGB/depth images transmitted to UAV via ROS
-                                    for corresponding actions.</p>
-                                <div class="project-links">
-                                    <a href="https://github.com/Blubo127/p450" target="_blank">[Code]</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div> <!-- .section -->
-            <div id="patents" class="section">
-                <h4>Patents</h4>
-                <hr>
-                <ol class="pub-list-ol">
-                    <li>
-                        <p>
-                            <em>A Scientific Research Activity Management and Application Platform Supporting
-                                Multi-Disciplinary Sharing.</em>
-                            <br>
-                            Yue Zhang, Zijie Yang, Fang Guo, Qiji Zhou, <strong>Panzhong Lu</strong>, Junshu Pan, Tian
-                            Xu.
-                            <br>
-                            China Patent Application CN202510086469.X, filed January 20, 2025, and published May 16,
-                            2025 as CN120013466A.
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            <em>Multimodal Scientific Research Data Recording Method, System, Terminal, and Storage
-                                Medium.</em>
-                            <br>
-                            Yue Zhang, Zijie Yang, Qiji Zhou, Fang Guo, Junshu Pan, <strong>Panzhong Lu</strong>, Tian
-                            Xu.
-                            <br>
-                            China Patent Application CN202510086467.0, filed January 20, 2025, and published May 16,
-                            2025 as CN120011362A.
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            <em>A Multi-Modal-Oriented Interactive Data Annotation Method and System.</em>
-                            <br>
-                            Meishan Zhang, <strong>Panzhong Lu (1st student)</strong>, Yueheng Sun.
-                            <br>
-                            China Patent Application CN202210478381.9, filed May 5, 2022, and issued September 13, 2022.
-                        </p>
-                    </li>
-                    <li>
-                        <p>
-                            <em>A Method and Device for Analyzing Human-Computer Interaction Instructions based on
-                                Multi-Modal Semantic Role Recognition.</em>
-                            <br>
-                            Meishan Zhang, <strong>Panzhong Lu (1st student)</strong>, Zhichao Lin, Yueheng Sun.
-                            <br>
-                            China Patent Application CN202210659318.5, filed June 13, 2022, and issued November 11,
-                            2022.
-                        </p>
-                    </li>
-                </ol>
-            </div> <!-- .section -->
-            <div id="awards" class="section">
-                <h4>Awards</h4>
-                <hr>
-                <ul style="list-style-type:disc;">
-                    <li>2025&ndash;2026, Outstanding Graduate Student, Zhejiang University.</li>
-                    <li>2025&ndash;2026, Outstanding Student Cadre, Zhejiang University.</li>
-                    <li>2023, Second Place of Faculty and Staff Men's 200m, The 2023 Westlake University Games.</li>
-                    <li>2021, Merit Student, Tianjin University.</li>
-                    <li>2020, Third Prize of Humor Recognition Evaluation Task, China Computational Linguistics
-                        Association.</li>
-                    <li>2020, Outstanding Undergraduate Graduate, Huazhong Agricultural University.</li>
-                    <li>2018, National Encouragement Scholarship.</li>
-                    <li>2017, National Encouragement Scholarship.</li>
-                </ul>
-            </div> <!-- .section -->
-            <div id="service" class="section">
-                <h4>Service</h4>
-                <hr>
-                <h6>Reviewer</h6>
-                <ul style="list-style-type:disc;">
-                    <li>Main Reviewer, NeurIPS 2026 Conference.</li>
-                </ul>
-                <h6 style="margin-top: 24px;">Teaching Assistant</h6>
-                <ul style="list-style-type:disc;">
-                    <li>2023 Fall, Teaching Assistant, <em>Introduction to Computer Science and Programming</em>,
-                        Westlake University.</li>
-                </ul>
-            </div> <!-- .section -->
-        </div> <!-- .container -->
-    </div> <!-- #content -->
-    <div id="copyright">
-        <p>Copyright&copy; <span></span> Panzhong Lu.</p>
-    </div> <!-- #copyright -->
-    <!-- Back to top button -->
-    <a href="index.html#top" class="btn-scroll-top" data-scroll>
-        <span class="btn-scroll-top-tooltip text-muted fs-sm">Top</span>
-        <i class="btn-scroll-top-icon bx bx-chevron-up"></i>
-    </a>
-    <!-- Theme Scripts -->
-    <script type="text/javascript">
-        $("span", "#copyright").html((new Date()).getFullYear())
-    </script>
-    <!-- canvas-nest -->
-    <script type="text/javascript" src="assets/js/canvas-nest-1.0.1.min.js"></script>
-    <!-- scrollTopButton -->
-    <script type="text/javascript">
-        function getCurrentSection(currentOffset) {
-            let headerHeight = $("#header").outerHeight(),
-                navigationOffsets = [],
-                passedNavIndex = -1
+  <div id="app"></div>
 
-            $(".list-inline-item > a", "#navigation").each(function () {
-                let aid = $(this).attr("href")
-                if (aid && !aid.endsWith(".html")) {
-                    let hashIdx = aid.indexOf("#")
-                    if (hashIdx >= 0) {
-                        let section = $(aid.substring(hashIdx))
-                        if (section.length) {
-                            navigationOffsets.push({
-                                "nav": $(this).parent(),
-                                "offset": section.offset().top - headerHeight
-                            })
-                        }
-                    }
-                }
-            })
-            for (let i = 0; i < navigationOffsets.length; ++i) {
-                if (currentOffset > navigationOffsets[i]["offset"]) {
-                    passedNavIndex = i
-                }
-            }
-            return navigationOffsets[passedNavIndex < 0 ? 0 : passedNavIndex]
-        }
-    </script>
-    <script type="text/javascript">
-        let element = document.querySelector(".btn-scroll-top"),
-            scrollOffset = 600,
-            offsetFromTop = parseInt(scrollOffset, 10)
+  <noscript>
+    <div style="max-width:760px;margin:48px auto;padding:0 20px;font-family:sans-serif;line-height:1.7;">
+      <h1>Panzhong Lu (卢攀忠)</h1>
+      <p>Ph.D. Student, Zhejiang University &amp; Westlake University (Joint Program), advised by Prof. Yue Zhang.</p>
+      <p>Research interests: Multimodal Learning, LLM-based Agents, AI for Science, and Full-Stack AI Systems.</p>
+      <p>
+        Email: <a href="mailto:panzhong171@gmail.com">panzhong171@gmail.com</a> ·
+        <a href="https://scholar.google.com/citations?user=5u4mhmoAAAAJ&hl=en">Google Scholar</a> ·
+        <a href="https://github.com/Blubo127">GitHub</a> ·
+        <a href="meta/CV_260523.pdf">CV (PDF)</a>
+      </p>
+    </div>
+  </noscript>
 
-        window.addEventListener("scroll", function (e) {
-            let currentActiveNav = $(".list-inline-item.active", "#navigation"),
-                currentOffset = e.currentTarget.pageYOffset,
-                currentSection = getCurrentSection(currentOffset)
-
-            if (currentOffset > offsetFromTop) {
-                element.classList.add('show')
-            } else {
-                element.classList.remove('show')
-            }
-            if (currentSection) {
-                currentActiveNav.removeClass("active")
-                currentSection["nav"].addClass("active")
-            }
-        })
-    </script>
-    <script type="text/javascript">
-        $(".btn-scroll-top").click(function () {
-            $('html, body').animate({ scrollTop: 0 }, 200)
-        })
-    </script>
-    <script type="text/javascript">
-        $("a", "#navigation").click(function (e) {
-            let aid = $(this).attr("href"),
-                headerHeight = $("#header").outerHeight()
-
-            if (aid && aid.indexOf("#") >= 0 && aid.indexOf("index.html#") >= 0) {
-                let hash = aid.substring(aid.indexOf("#"))
-                if ($(hash).length) {
-                    e.preventDefault()
-                    $('html, body').animate({ scrollTop: $(hash).offset().top - headerHeight }, 200)
-                }
-            }
-        })
-    </script>
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/app.js"></script>
+  <script defer src="assets/js/canvas-bg.js"></script>
 </body>
 
 </html>
